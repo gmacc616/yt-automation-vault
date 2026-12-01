@@ -42,7 +42,7 @@ Load `brand-profile.md` and `audience.md` (for the "apply to your niche" step).
 at best. So this skill analyzes whatever **observable signal** is brought in: the user's description,
 a **transcript**, **screenshots/key frames** (multimodal), the **top comments**, and the **visible
 stats** (views/likes/shares/comments, follower count) — or a fetch/subtitles tool where the agent has
-one. Run the **structured intake** in `references/sourcing-the-content.md`: ask for the hook, a
+one. **In this workspace the agent has one: the `watch` skill** (`--engine local`) turns a YouTube/TikTok/public link into timestamped frames and a transcript, so try it first; fall back to the intake only if it fails. Run the **structured intake** in `references/sourcing-the-content.md`: ask for the hook, a
 play-by-play/transcript, caption + on-screen text, format, stats, creator size, and sound.
 
 The rule: **the human (or a transcript/screenshot/tool) is the eyes; the skill is the analyst.**
@@ -95,7 +95,7 @@ to you" — **never a copy**. Build a swipe file of recurring patterns over time
 
 ## Edge cases & pushback
 
-- **Bare link, nothing else** → explain you can't watch the video; run the intake (ask for
+- **Bare link, nothing else** → run the `watch` skill on it first. Only if that fails, explain you can't watch the video; run the intake (ask for
   transcript/screenshots/stats) or use a subtitles/fetch tool if available; don't pretend you saw it.
 - **Partial input** (transcript only, screenshots only) → analyze what's there, **name what you can't
   assess** (e.g., pacing/edit, or the spoken layer).

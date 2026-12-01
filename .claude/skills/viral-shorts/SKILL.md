@@ -38,6 +38,7 @@ Workspace: `C:\Users\manth\OneDrive\Desktop\AI-Video-Editor`. Tools are in `tool
 ## Phase B: Analyze (evidence only: real footage and audio)
 1. **Transcribe:** `py tools/pipeline/transcribe_lowmem.py <src> jobs/vs_<id>/t base.en en` (use `small` if the speech is unclear).
 2. **Look:**
+   - a first pass with the `watch` skill (`--engine local --detail balanced`) for a timestamped overview of the whole source;
    - contact sheets of the whole source (1 frame / 10–15 s), then 2–4 fps sheets around candidates;
    - `node tools/pipeline/score-moments.js t/transcript.json --min 8 --max 45 --top 60`;
    - for silent action, check audio spikes and scene changes, e.g. `ffmpeg … select='gt(scene,0.3)'`.
@@ -109,6 +110,7 @@ Run `EDITING_CHECKLIST.md` → QC on every export:
 - `ysc-qc.sh`;
 - `blackdetect`;
 - a frame sheet at 2–4 fps;
+- watch the export with the `watch` skill (`--engine local`, `--timestamps` at the teaser, each effect and the payoff);
 - re-transcribe the final to check the narration is intelligible and the captions match;
 - `clean-check.py` if the brief bans cursing;
 - **the teaser matches the payoff**;

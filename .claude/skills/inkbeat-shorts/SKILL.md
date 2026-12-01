@@ -144,7 +144,8 @@ Hunt the next one with `scripts/flicker.py`, then crop the region over 3 frames 
   `tmix`, keep every 4th frame. Captions are keyed to the output frame, so they stay sharp.
 - QA on every render: `flicker.py` (spikes from whips or lightning are fine; trace the rest), `analyze_pacing.py`
   (beats/min, % still, % fast, cuts, L\*), a 2 fps contact sheet eye-checked for interpenetration and empty frames,
-  loudness, and a **muted** read of the sheet: does the story read without sound?
+  loudness, and a **muted** read of the sheet: does the story read without sound? Then a `watch` skill pass
+  (`--engine local`) on the render to check picture and narration together.
 
 ## 7. Shorts specifics (more in shorts.md)
 - **Captions:** 1–2 lowercase words, swapped exactly on word onsets (2 frames early), no pop or scale, centered at

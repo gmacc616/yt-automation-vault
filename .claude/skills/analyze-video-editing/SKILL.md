@@ -31,6 +31,8 @@ uvx --from yt-dlp yt-dlp --no-playlist \
 
 Download captions when available. If download rights or site access are unclear, ask the user for a local copy.
 
+For a quick timestamped first look (or when only a link is given), run the `watch` skill on the URL or file (`--engine local --detail balanced`) before the full analysis.
+
 Analyze a representative range first when the film is long:
 
 ```bash

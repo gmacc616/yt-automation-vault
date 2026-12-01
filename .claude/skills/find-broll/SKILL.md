@@ -139,7 +139,7 @@ A clip merely *containing* the person is NOT relevant b-roll (the #1 person-clip
 
 1. Write the **mention-context** first: what is the line saying ABOUT the person — the trait, the action, the claim, the event?
 2. **Query = person + mention-context, never the bare name.** "Steve Jobs iPhone keynote 2007", not "Steve Jobs". Bare-name searches return generic press-junket clips.
-3. **Verify before presenting:** for each candidate, fill in *"in this clip, X is <doing/saying what, where, when>"* from the title/date/auto-subs. Can't fill it in → not a candidate.
+3. **Verify before presenting:** for each candidate, fill in *"in this clip, X is <doing/saying what, where, when>"* from the title/date/auto-subs, or from a `watch` skill pass on the URL (`--engine local --start/--end` around the moment) when those don't settle it. Can't fill it in → not a candidate.
 4. No context match found → say so; offer the canonical clip explicitly flagged "generic", or switch palette to their work/quote/headline (often better anyway).
 5. **"The show/podcast" ≠ "this episode"** — a reference to a show sources the show's persistent branding, not one episode's guest art.
 

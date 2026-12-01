@@ -122,6 +122,7 @@ Keep the engine sections: toon materials, ink contract, `add`/`tbox`, sky, light
 ### 4.6 Look check (before the full render)
 Render stills at each shot's middle plus the transitions and key actions: `node render.mjs stills/a "5,40,..."` then `python3 sheet.py stills/a stills/sheet_a.jpg`. Look at the sheet next to 1-2 reference frames (`../cartoon-3d-short/references/frames/`, private study only) and run the "looks cheap" check: ink on ~3/4 of world edges (not wiped by the blur), saturated colour with long blue shadows and no pure black, painted grain with dark plank gaps, visible background blur, characters ~3.5 heads tall with thin limbs, glides not snaps. Then fix these traps:
 - **Narrow vertical frame**: horizontal half-width = d·tan(hfov/2), with hfov = 2·atan(tan(vfov/2)·0.5625). At 4 m and fov 40 that is ±0.8 m, so stage characters in depth.
+- After the full render, watch it with the `watch` skill (`--engine local`, `--timestamps` at each shot's key action) and recheck the list above on the real frames.
 - Railings or posts across faces (camera inside the rail or ~2.5 m up). The camera path through houses, roofs or bushes. Foreground props under ~2 m away. The hero hidden behind a pillar.
 - Mirrored text. A detached-part card offset the wrong way.
 - Extrude material groups: 0 = caps, 1 = sides+top.

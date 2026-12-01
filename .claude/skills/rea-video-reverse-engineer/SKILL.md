@@ -9,6 +9,8 @@ When a user provides a reference video, YouTube/Higgsfield/Apple/Linear showcase
 
 ## 1. Deconstruct Reference Video Files (FFmpeg Scene & Frame Probe)
 
+0. **Watch it first** with the `watch` skill (`--engine local --detail balanced`; works on a URL too) for a timestamped overview, then probe the exact seams below.
+
 1. **Detect exact scene cuts and transition timestamps**:
    ```bash
    ffprobe -v error -show_frames -of compact=p=0 -f lavfi "movie=reference.mp4,select=gt(scene\,0.25)" | grep -o "pkt_pts_time=[0-9.]*"

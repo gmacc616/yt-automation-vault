@@ -33,6 +33,7 @@ Proven example: **The Bridge That Fell for a Song**. It is an original 67 s shor
 
 The style reference is a channel studied privately (`references/`: **STUDY_2026-11-18.md** (30 latest Shorts, every frame: camera, cuts, characters, light, script, narration, audio levels; it wins wherever older notes disagree), STYLE_BIBLE.md, reports/*.md, frames/).
 - Those videos are private study material. Never upload, publish or send them.
+- To study a new reference or re-check one, use the `watch` skill with `--engine local` only (never Gemini for these). Use it again on our own final render (`--timestamps` at the hook, the crisis beat and the payoff) before delivering.
 - Never copy their scripts, characters or shots. Story, characters and voice are always OUR OWN.
 - Never say the channel's name in a voice-over or description.
 
@@ -174,6 +175,7 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 
 ## Look-match loop (how the bridge look was reached; reuse for any "make it look like X" pass)
 1. **Measure the reference first.** One analysis agent per topic (motion, depth, textures, characters, lighting, outlines, grade), each writing numbers, not adjectives, to `references/reports/<topic>.md`. Shared brief: `compare/CONTEXT.md`. Reports are the source of truth for every agent after.
+   - First pass: the `watch` skill (`--engine local --detail balanced`) for a timestamped overview of the reference; then measure.
    - Make it measure, don't ask for opinions: contact sheets (2 s = 60 frames per sheet), phase correlation for camera motion, cut flags, per-shot brightness/contrast/saturation. You can recreate a number, not an opinion.
    - Check the tool before trusting it: frame-to-frame phase correlation misses very slow push-ins, so confirm any "still" verdict over a longer gap (frame f vs f+30). Re-measure your own earlier notes too: the agents found that "their heads are egg-shaped" and "camera still 80 %" were both wrong.
 2. **Sandboxes, one owner per file.** Copy the project folder to `src/videos/<name>_{cam,world,mat,char,post}` with entries `src/sandboxes/<n>/index.tsx` (same `index.tsx` as main, only the import path changed). Ownership used for the bridge:

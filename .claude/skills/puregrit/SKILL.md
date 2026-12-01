@@ -56,7 +56,7 @@ download, transcribe, check-bounds, render-shorts, qc-sheet, never overwrite, as
      Example: "He Waited 21 Years For This Moment… 😳🎤".
    - **Description:** 2-4 sentences retelling the story *with* the names, show and event, for search. No hashtags
      unless the user asks.
-8. **QC:** `qc-sheet.sh` and a look at the frames: keyword colour visible, captions not over eyes or mouth, payoff not cut.
+8. **QC:** `qc-sheet.sh`, a `watch` skill pass on the export (`--engine local`), and a look at the frames: keyword colour visible, captions not over eyes or mouth, payoff not cut.
 
 ## Transitions and transition SFX (user rule, 2026-11-07)
 - **Main choices, in every edit:** CapCut's 20 popular transitions: Pull In, Pull Out, Camera Shake, Whirl, Zoom In, Zoom Out, Blur, Glitch, Flash, Spin, Slide, Rotate, Shake, Zoom Blur, Distortion, Cube, Swipe, Wipe, Split, Light Leak. Pick every transition from these first, also when motion graphics are involved (split-screen panels, explainers, montages, slideshows, overlay cards): each scene change between shots or graphics uses one of the 20, not another engine's or the registry's version of the same name. Use another transition only when none of the 20 fits. CapCut name -> preset: the "Main set" table at the top of `motion-graphics-library/EFFECTS_INDEX.md` (`CAPCUT20` in `mgl.js`, ai-video-editor workspace).

@@ -33,6 +33,7 @@ hook style and graphics between Shorts so they don't look templated. Every descr
 - yt-dlp: YouTube rate-limits subtitle downloads (HTTP 429). To find a moment in a long video, download the 240p video-only proxy
   (`-f 133`), make a sheet with `scripts/sheet.sh`, then fetch only that part with `--download-sections "*MM:SS-MM:SS"`
   (no `--force-keyframes-at-cuts`, which re-encodes and runs out of memory).
+- Watching a source or reference: the `watch` skill (`--engine local`, `--start/--end` around the moment you need) gives timestamped frames and captions straight from the URL, before anything is downloaded.
 - Rendering about 22 shots plus the encode takes about 10 min.
 
 ## Workflow (in order, without skipping steps)
@@ -61,7 +62,7 @@ never call a side a liar, don't name private employees, leave out unsupported al
 Search with `yt-dlp --flat-playlist --print "%(id)s | %(duration_string)s | %(channel)s | %(title)s" "ytsearch8:<query>"`,
 then `--skip-download --print "%(upload_date)s ..."` for dates. Prefer primary sources (whoever first released the footage) and
 network news. **Reject other creators' commentary videos** (weak fair use, not original). Table: title, publisher, URL, date, length,
-what it shows, how it's used. Tell the user that the plan relies on fair use for commentary (defensible, not guaranteed),
+what it shows, how it's used (fill "what it shows" from a `watch` pass on the URL, not the title alone). Tell the user that the plan relies on fair use for commentary (defensible, not guaranteed),
 give the total size, and wait for a yes. Then download to `sources\raw\S1.mp4…` (`-f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]"`).
 
 ### 4. Analyse
@@ -107,6 +108,7 @@ Match visuals to narration: "points at the bird" plays over the shot of her poin
 `PY <skill>/scripts/build_short.py jobs/<slug>` (background). It writes the mp4, `.ass`, `.srt`, `thumbnail.png`,
 `editing-timeline.md`, `voiceover\`, `final-audio-mix.wav` and `qc-metrics.json` to `output-commentary\<slug>\`, plus
 `jobs\<slug>\tmp\qc_sheet.png` (1 frame per second).
+Then watch the final mp4 with the `watch` skill (`--engine local`, `--timestamps` at each section label, freeze/stamp and the soundbite).
 **Read the QC sheet every time** and check: overlapping captions, visible lower-thirds or watermarks, flash/wipe frames,
 freeze/stamp on the right word, pop-ups not covering on-screen text, private faces. Metrics must show 0 black frames,
 0 silences, about −14 LUFS and a peak at or below −1 dBTP. After changing shots or crops, delete `edit\build\shot_*.mp4` (shots are

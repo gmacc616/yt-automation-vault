@@ -15,7 +15,7 @@ Deconstruct any video ad into a reusable creative template — extract the forma
 ## How It Works
 
 1. **Input**: Provide a video ad file, URL, or series of screenshots
-2. **Extract frames**: Pull key frames at critical moments (hook, transitions, CTA)
+2. **Extract frames**: Pull key frames at critical moments (hook, transitions, CTA). Default tool: the `watch` skill (`--engine local`, `--timestamps` at those moments), which also gives the transcript
 3. **Analyze structure**: Identify the ad format, pacing, and creative patterns
 4. **Document template**: Output a reusable template with timing, script structure, and visual direction
 5. **Recreate**: Use the template to create new ads in the same style

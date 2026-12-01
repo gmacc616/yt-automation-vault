@@ -37,7 +37,7 @@ Tools live in `tools/pipeline/`. Work in `jobs/ysc_<id>/`; the HyperFrames proje
 
    Build with `node tools/pipeline/build-shorts.js videos/ysc-<id> clip01 ...`, then `bash tools/pipeline/hf.sh check` and `snapshot` on each clip, and look at frame 1, a punch-in and the payoff frame.
 6. **Render.** `bash tools/pipeline/render-shorts.sh videos/ysc-<id> "output/<folder>"`. It never overwrites, loudness-normalises to −14 LUFS, and names files after the title.
-7. **QC (measured).** `bash tools/pipeline/ysc-qc.sh "output/<folder>/<file>.mp4"` checks length, size, cuts per second, LUFS, LRA and silences. Do the visual checklist in §9 from a frame sheet (`qc-sheet.sh`). Fix and re-render anything that fails.
+7. **QC (measured).** `bash tools/pipeline/ysc-qc.sh "output/<folder>/<file>.mp4"` checks length, size, cuts per second, LUFS, LRA and silences. Do the visual checklist in §9 from a frame sheet (`qc-sheet.sh`) and a `watch` skill pass on the file (`--engine local`, `--timestamps` at frame 1, each punch-in and the payoff). Fix and re-render anything that fails.
 
 ### Beyond the preset: full HyperFrames editing, in this style
 When a clip needs more than the preset (a two-shot stack, a celebrity cutaway card, a custom transition, a speed ramp, an animated callout), edit the generated `videos/ysc-<id>/clipNN/index.html` directly, using the HyperFrames domain skills:
