@@ -9,6 +9,8 @@ import { AssetPreview, GLBPreview } from "./library/AssetPreview";
 import { METER_FRAMES, MeterLook, MeterShort } from "./videos/meter/Meter";
 import { SHOTS as METER_SHOTS } from "./videos/meter/plan.gen";
 import { CAL_FRAMES, Calendar } from "./videos/calendar/Calendar";
+import { FRANKLIN_FRAMES, Franklin, FranklinLook, FranklinLookAll } from "./videos/franklin/Franklin";
+import { SHOTS as FRANKLIN_SHOTS } from "./videos/franklin/plan.gen";
 import { TENERE_FRAMES, Tenere, TenereLook, TenereSeg, segFrames } from "./videos/tenere/Tenere";
 import { SHOTS as TENERE_SHOTS } from "./videos/tenere/plan.gen";
 
@@ -48,6 +50,12 @@ export const Root: React.FC = () => (
     />
     {TENERE_SHOTS.map((s) => (
       <Composition key={s.id} id={`TenereLook-${s.id}`} component={TenereLook} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ shot: s.id as string }} />
+    ))}
+    <Composition id="FranklinShort" component={Franklin} durationInFrames={FRANKLIN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ sub: false }} />
+    <Composition id="FranklinShortSub" component={Franklin} durationInFrames={FRANKLIN_FRAMES * SUB} fps={30 * SUB} width={1080} height={1920} defaultProps={{ sub: true }} />
+    <Composition id="FranklinLookAll" component={FranklinLookAll} durationInFrames={FRANKLIN_SHOTS.length} fps={30} width={1080} height={1920} />
+    {FRANKLIN_SHOTS.map((s) => (
+      <Composition key={s.id} id={`FranklinLook-${s.id}`} component={FranklinLook} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ shot: s.id as string }} />
     ))}
     <Composition id="CalendarShortSub" component={Calendar} durationInFrames={CAL_FRAMES * SUB} fps={30 * SUB} width={1080} height={1920} defaultProps={{ sub: true }} />
     <Composition id="MeterShort" component={MeterShort} durationInFrames={METER_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ sub: false }} />
