@@ -3,3 +3,4 @@ out/
 build/
 vo/*/voice*.wav
 vo/*/*.log
+public/library/

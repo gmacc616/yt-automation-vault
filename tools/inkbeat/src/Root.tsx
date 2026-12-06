@@ -4,6 +4,8 @@ import { Demo, DEMO_MOODS } from "./demo/Demo";
 import { DemoCast } from "./demo/DemoCast";
 import { DemoMove, MOVE_FRAMES } from "./demo/DemoMove";
 import { SUB } from "./inkbeat/core/frame";
+import { CATALOG } from "./inkbeat/lib/catalog";
+import { AssetPreview, GLBPreview } from "./library/AssetPreview";
 import { METER_FRAMES, MeterLook, MeterShort } from "./videos/meter/Meter";
 import { SHOTS as METER_SHOTS } from "./videos/meter/plan.gen";
 import { CAL_FRAMES, Calendar } from "./videos/calendar/Calendar";
@@ -13,8 +15,15 @@ import { SHOTS as TENERE_SHOTS } from "./videos/tenere/plan.gen";
 // DemoHero: a low hero framing with foreground props. Demo: one still. Demo-<mood>: the same frame in each act light. DemoWide: the whole set.
 // DemoCast: the three example characters in a row (a landscape family sheet).
 // DemoMove: a 3 s beat-rig move (sharp). DemoMoveSub: the same at SUB × fps for motion blur (average with ffmpeg tmix).
+// Asset library: AssetPreview (inputProps id/params/mood/quality/turntable/exportPort, used by scripts/library.mjs),
+// Asset-<id> one 4 s turntable per catalog asset, GLBPreview (an imported GLB in public/, inputProps src).
 export const Root: React.FC = () => (
   <>
+    <Composition id="AssetPreview" component={AssetPreview} durationInFrames={120} fps={30} width={1080} height={1080} defaultProps={{ id: "vehicle.sedan" }} />
+    <Composition id="GLBPreview" component={GLBPreview} durationInFrames={120} fps={30} width={1080} height={1080} defaultProps={{ src: "library/glb/vehicle.sedan.glb" }} />
+    {CATALOG.map((a) => (
+      <Composition key={a.id} id={`Asset-${a.id.replace(/\./g, "-")}`} component={AssetPreview} durationInFrames={120} fps={30} width={1080} height={1080} defaultProps={{ id: a.id, turntable: true }} />
+    ))}
     <Composition id="Demo" component={Demo} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ mood: "day", wide: false }} />
     <Composition id="DemoHero" component={Demo} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ mood: "dusk", wide: false, hero: true }} />
     <Composition id="DemoWide" component={Demo} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ mood: "day", wide: true }} />
