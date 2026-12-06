@@ -9,6 +9,8 @@ import { applyToon, LookLights, LookSky } from "../lookdev/LookRig";
 import { PostFX } from "../post/PostFX";
 import type { V3 } from "../types";
 import { moodOf } from "./moods";
+import { QUALITY } from "../lib/quality";
+import type { QualityId } from "../lib/quality";
 import type { MoodPreset } from "./moods";
 import { shotLight } from "./shadows"; // also patches three's screen-locked PCF dither
 import type { Cam } from "./shadows";
@@ -66,23 +68,26 @@ export type ViewProps = {
   far?: number;
   /** override the key light direction (a moving sun: time passing, a sunrise); default = the mood's key */
   keyDir?: V3;
+  /** render quality preset (lib/quality.ts); omit = standard (the classic look) */
+  quality?: QualityId;
   width?: number;
   height?: number;
   children?: React.ReactNode;
   style?: React.CSSProperties;
 };
 
-export const View: React.FC<ViewProps> = ({ mood: m, cam, t, focus, blur = 1.4, exposure = 0, sky = true, shadowExtent, far = 600, keyDir, width = 1080, height = 1920, children, style }) => {
+export const View: React.FC<ViewProps> = ({ mood: m, cam, t, focus, blur = 1.4, exposure = 0, sky = true, shadowExtent, far = 600, keyDir, quality, width = 1080, height = 1920, children, style }) => {
   const mood = typeof m === "string" ? moodOf(m) : m;
-  const L = shotLight(mood, cam, keyDir, shadowExtent);
+  const Q = QUALITY[quality ?? "standard"];
+  const L = shotLight(mood, cam, keyDir, shadowExtent, Q.shadowMap);
   const fd = Math.max(0.2, new THREE.Vector3(...cam.pos).distanceTo(new THREE.Vector3(...(focus ?? cam.look))));
   const P = mood.post;
   const k = width / 1080; // post px values are authored at 1080 wide
   const post = {
     ...P,
-    outline: { ...P.outline, widthPx: P.outline.widthPx * k },
-    dof: { enabled: blur > 0, focusDistance: fd, focusRange: fd * 2.2, maxBlurPx: blur * k },
-    bloom: { ...P.bloom, radiusPx: P.bloom.radiusPx * k },
+    outline: { ...P.outline, widthPx: P.outline.widthPx * k, ...(Q.inkSupersample ? { supersample: Q.inkSupersample } : {}) },
+    dof: { enabled: blur > 0 && Q.dof, focusDistance: fd, focusRange: fd * 2.2, maxBlurPx: blur * k },
+    bloom: { ...P.bloom, enabled: P.bloom.enabled && Q.bloom, radiusPx: P.bloom.radiusPx * k },
     grade: { ...P.grade, exposure: P.grade.exposure + exposure },
   };
   return (

@@ -142,6 +142,34 @@ export const Car: React.FC<CarProps> = ({ p, yaw = 0, kind = "sedan", color = "#
             <mesh geometry={boxG(0.005, (D.cab[2] - cabY) * 0.55, 0.12)} material={coreMat("#c8dcff", 0.5, 0.6)} position={[s * (W * 0.42 + 0.02), winY, (D.cab[0] + D.cab[1]) / 2 + 0.25]} rotation={[0.5, 0, 0]} userData={{ outline: false }} />
           </group>
         ))}
+        {/* windscreen and rear window: panes on the cabin's front and rear slopes (cabinShape), 1.2 cm proud of its bevel */}
+        {(() => {
+          const rake = kind === "van" ? 0.25 : 0.55;
+          const b = 0.07;
+          const dy = D.cab[2] - b - cabY;
+          const pane = (z0: number, z1: number, out: 1 | -1, key: string) => {
+            // the slope runs from (z0, cabY) at the bottom to (z1, top) at the top; `out` = which way it faces (+z front)
+            const dz = z1 - z0;
+            const l = Math.hypot(dz, dy);
+            const n: [number, number] = [(out * dy) / l, (Math.abs(dz) / l)]; // outward normal (z, y)
+            const off = b + 0.012;
+            const zc = (z0 + z1) / 2 + n[0] * off;
+            const yc = cabY + dy / 2 + n[1] * off;
+            const tilt = Math.atan2(dz, dy); // rotation about x: + leans the top toward +z
+            return (
+              <group key={key} position={[0, yc, zc]} rotation={[tilt, 0, 0]}>
+                <mesh geometry={boxG(W * 0.72, l * 0.78, 0.01)} material={glass} />
+                <mesh geometry={boxG(0.12, l * 0.7, 0.005)} material={coreMat("#c8dcff", 0.5, 0.6)} position={[W * 0.16, 0, out * 0.008]} rotation={[0, 0, 0.45]} userData={{ outline: false }} />
+              </group>
+            );
+          };
+          return (
+            <>
+              {pane(D.cab[0] + rake * 0.5, D.cab[0] - rake * 0.5, 1, "ws")}
+              {kind === "truck" ? null : pane(D.cab[1] - 0.1, D.cab[1] + 0.28, -1, "rw")}
+            </>
+          );
+        })()}
         {/* bumpers, grille, lights */}
         <M g={boxG(W * 0.98, 0.16, 0.14)} c="#3a3a42" p={[0, clear + 0.06, L / 2 + 0.06]} />
         <M g={boxG(W * 0.98, 0.16, 0.14)} c="#3a3a42" p={[0, clear + 0.06, -L / 2 - 0.06]} />

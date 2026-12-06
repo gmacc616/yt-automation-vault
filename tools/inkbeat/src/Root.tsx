@@ -4,6 +4,8 @@ import { Demo, DEMO_MOODS } from "./demo/Demo";
 import { DemoCast } from "./demo/DemoCast";
 import { DemoMove, MOVE_FRAMES } from "./demo/DemoMove";
 import { SUB } from "./inkbeat/core/frame";
+import { METER_FRAMES, MeterLook, MeterShort } from "./videos/meter/Meter";
+import { SHOTS as METER_SHOTS } from "./videos/meter/plan.gen";
 import { CAL_FRAMES, Calendar } from "./videos/calendar/Calendar";
 import { TENERE_FRAMES, Tenere, TenereLook, TenereSeg, segFrames } from "./videos/tenere/Tenere";
 import { SHOTS as TENERE_SHOTS } from "./videos/tenere/plan.gen";
@@ -39,5 +41,10 @@ export const Root: React.FC = () => (
       <Composition key={s.id} id={`TenereLook-${s.id}`} component={TenereLook} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ shot: s.id as string }} />
     ))}
     <Composition id="CalendarShortSub" component={Calendar} durationInFrames={CAL_FRAMES * SUB} fps={30 * SUB} width={1080} height={1920} defaultProps={{ sub: true }} />
+    <Composition id="MeterShort" component={MeterShort} durationInFrames={METER_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ sub: false }} />
+    <Composition id="MeterShortSub" component={MeterShort} durationInFrames={METER_FRAMES * SUB} fps={30 * SUB} width={1080} height={1920} defaultProps={{ sub: true }} />
+    {METER_SHOTS.map((s) => (
+      <Composition key={s.id} id={`MeterLook-${s.id}`} component={MeterLook} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ shot: s.id as string }} />
+    ))}
   </>
 );

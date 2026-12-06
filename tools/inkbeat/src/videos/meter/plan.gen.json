@@ -1,0 +1,130 @@
+{
+ "fps": 30,
+ "duration_s": 16.42,
+ "shots": [
+  {
+   "id": "S01",
+   "t": 0.0,
+   "mood": "day",
+   "set": "street",
+   "note": "the date: a JULY 16 1935 banner over a 1930s main street",
+   "end": 2.56
+  },
+  {
+   "id": "S02",
+   "t": 2.56,
+   "mood": "day",
+   "set": "street",
+   "note": "overhead: the street jammed, cars bumper to bumper; OKLAHOMA CITY tag",
+   "end": 4.6
+  },
+  {
+   "id": "S03",
+   "t": 4.6,
+   "mood": "day",
+   "set": "street",
+   "note": "a worker parks and walks off to the office; ALL DAY tag",
+   "end": 6.26
+  },
+  {
+   "id": "S04",
+   "t": 6.26,
+   "mood": "day",
+   "set": "street",
+   "note": "a shopper with a book, annoyed, a car crawls past looking for a spot",
+   "end": 8.4
+  },
+  {
+   "id": "S05",
+   "t": 8.4,
+   "mood": "day",
+   "set": "street",
+   "note": "the newspaperman with his paper at the curb",
+   "end": 10.32
+  },
+  {
+   "id": "S06",
+   "t": 10.32,
+   "mood": "day",
+   "set": "street",
+   "note": "the meter rises at the curb: a coin clock on a pole",
+   "end": 12.42
+  },
+  {
+   "id": "S07",
+   "t": 12.42,
+   "mood": "day",
+   "set": "street",
+   "note": "close: a nickel drops in, the needle swings; 5 CENTS tag",
+   "end": 14.46
+  },
+  {
+   "id": "S08",
+   "t": 14.46,
+   "mood": "golden",
+   "set": "street",
+   "note": "pull back: a row of meters along the curb; FIRST PARKING METER tag",
+   "end": 16.42
+  }
+ ],
+ "accent_words": [],
+ "tags": [],
+ "events": {
+  "spot": 7.34,
+  "pole": 11.56,
+  "nickel": 12.92,
+  "time": 13.92,
+  "first": 14.98,
+  "end": 15.82
+ },
+ "beats": [
+  {
+   "shot": "S01",
+   "t": 0.88,
+   "move": "PUSH",
+   "word": "1935,"
+  },
+  {
+   "shot": "S02",
+   "t": 3.1,
+   "move": "ORBIT_R",
+   "word": "is"
+  },
+  {
+   "shot": "S03",
+   "t": 5.4,
+   "move": "PULL",
+   "word": "day,"
+  },
+  {
+   "shot": "S04",
+   "t": 6.86,
+   "move": "DOLLY_R",
+   "word": "find"
+  },
+  {
+   "shot": "S05",
+   "t": 9.16,
+   "move": "PUSH",
+   "word": "named"
+  },
+  {
+   "shot": "S06",
+   "t": 11.1,
+   "move": "ORBIT_L",
+   "word": "on"
+  },
+  {
+   "shot": "S07",
+   "t": 13.1,
+   "move": "PUSH",
+   "word": "and"
+  },
+  {
+   "shot": "S08",
+   "t": 15.36,
+   "move": "TILT_UP",
+   "word": "meter."
+  }
+ ]
+}
