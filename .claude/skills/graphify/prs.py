@@ -607,7 +607,7 @@ def render_pr_detail(pr: PRInfo, repo: str | None = None) -> None:
 
 # Best model per backend for reasoning tasks (different from extraction defaults)
 _TRIAGE_MODEL_DEFAULTS: dict[str, str] = {
-    "claude": "claude-opus-4-7",
+    "claude": "claude-opus-5-6",
     "kimi":   "kimi-k2.6",
     "openai": "gpt-4.1-mini",
     "gemini": "gemini-3-flash-preview",
@@ -682,7 +682,7 @@ def triage_with_opus(prs: list[PRInfo], base: str) -> None:
             import anthropic
             client = anthropic.Anthropic(api_key=_get_backend_api_key("claude"))
             with client.messages.stream(
-                model=model, max_tokens=1024,
+                model=model, max_tokens=16000,  # thinking counts toward this
                 messages=[{"role": "user", "content": prompt}],
             ) as stream:
                 print("  ", end="", flush=True)

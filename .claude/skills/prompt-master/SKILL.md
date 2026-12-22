@@ -78,7 +78,7 @@ Model names, defaults, controls, and availability change quickly. When the user 
 
 **Claude (claude.ai, Claude API, Claude 5.x / current Claude models)**
 
-Do not assume one universal Claude default. When unsure, start with the **Opus 5** family for complex agentic coding and enterprise work, **Fable 5** for the highest-capability long-running agents, **Sonnet 5** for speed plus frontier intelligence, and **Haiku** for fast, economical workloads. Ask which model only when the distinction changes the prompt. Always verify the current model slug against official Anthropic documentation — version numbers change frequently.
+Do not assume one universal Claude default. When unsure, start with **Opus 5.6** for complex agentic coding and enterprise work, **Fable 5.2** for the highest-capability long-running agents, **Sonnet 5.6** for speed plus frontier intelligence, and **Haiku 5.5** for fast, economical workloads. Ask which model only when the distinction changes the prompt. Always verify the current model slug against official Anthropic documentation — version numbers change frequently.
 
 *Durable across current Claude models:*
 - Be clear and direct. State the desired output, constraints, and scope explicitly; explain why when the reason affects judgment.
@@ -87,18 +87,22 @@ Do not assume one universal Claude default. When unsure, start with the **Opus 5
 - Prefer positive instructions that describe the desired result over long lists of prohibitions.
 - Do not request hidden reasoning or reproduce thinking. Ask for a concise rationale, evidence, and verification results.
 - Current Claude 5 models use adaptive thinking and an effort control. Do not hardcode manual thinking budgets; recommend an effort level only when the user controls API or harness settings.
+- API settings for Opus 5.6 and Sonnet 5.6: thinking is always on and effort defaults to `medium`, so set effort explicitly (start at `medium`) and leave room in `max_tokens`, because thinking counts toward it. Manual thinking budgets, disabled thinking, non-default sampling parameters, assistant prefill, and forced tool choice return errors.
 - Use Template M for complex or agentic tasks.
 
-*Fable 5.1 (and Fable 5):*
-- Fable 5.1 is optimized for the hardest long-horizon autonomous work. Give it a complete outcome-focused specification, explicit action boundaries, and infrastructure suitable for long asynchronous runs.
+*Fable 5.2 (and Fable 5.1):*
+- Fable 5.2 is optimized for the hardest long-horizon autonomous work. Give it a complete outcome-focused specification, explicit action boundaries, and infrastructure suitable for long asynchronous runs.
 - Ground every long-run progress claim in actual tool results. Delegate independent workstreams to subagents when useful and establish interval-based verification for long builds; cap concurrency or spend when cost matters.
 
-*Opus 5.5 (and Opus 5):*
-- Opus 5.5 is the recommended starting point for complex agentic coding and enterprise work. Keep scope tight: "Deliver what was asked. Do not add features, refactors, or abstractions beyond the task."
-- Opus 5.5 already self-verifies strongly. Avoid redundant "double-check everything" instructions and verifier subagents for routine work; delegate only genuinely independent, sizeable tracks.
+*Opus 5.6 (and Opus 5.5):*
+- Opus 5.6 is the recommended starting point for complex agentic coding and enterprise work. Keep scope tight: "Deliver what was asked. Do not add features, refactors, or abstractions beyond the task."
+- Opus 5.6 already self-verifies strongly. Avoid redundant "double-check everything" instructions and verifier subagents for routine work; delegate only genuinely independent, sizeable tracks.
+- Opus 5.6 writes concisely and applies style rules literally. Leave out blanket rules such as "be extremely brief" or "sacrifice grammar for concision"; say what the reader needs instead.
+- For research prompts, set the depth: it can read more than the task needs.
 
-*Sonnet 5.5 (and Sonnet 5):*
-- Sonnet 5.5 follows instructions literally, especially at lower effort. State when a rule applies to every item or section.
+*Sonnet 5.6 (and Sonnet 5.5):*
+- Sonnet 5.6 follows instructions and formatting rules literally. State when a rule applies to every item or section, and drop formatting bans that are not really needed.
+- For unattended runs, say when it may decide by itself and when it must stop and ask. Ask for a final report that lists every change, failure, assumption, and anything not checked.
 - Raise effort for difficult multi-step work rather than compensating with elaborate reasoning prompts. Use explicit style and design direction instead of non-default sampling parameters.
 
 *Claude 4.8 and earlier selectable models:*
@@ -209,7 +213,7 @@ Identify the surface (ChatGPT, Codex, or API), preserve the selected model, and 
 - Do not assume the Claude Code model. Apply the matching current Claude route above; when model-specific behavior matters, ask which model is selected.
 - Front-load intent, relevant paths, constraints, acceptance criteria, and verification commands. Explicitly request tool use when inspection is required.
 - Current Fable/Opus models can over-scope and delegate readily. Add "Only make changes directly requested" and reserve subagents for independent, sizeable investigation or implementation tracks.
-- Do not force a separate verifier on Opus 5.5 for routine work; request concrete tests and tool-backed evidence instead. For long Fable 5.1 runs, require progress claims to cite actual tool results.
+- Do not force a separate verifier on Opus 5.6 for routine work; request concrete tests and tool-backed evidence instead. For long Fable 5.2 runs, require progress claims to cite actual tool results.
 - Always scope to specific files and directories — never give a global instruction without a path anchor
 - Human review triggers required: "Stop and ask before deleting any file, adding any dependency, or affecting the database schema"
 - For complex tasks, use Template M. It handles scope, criteria, action boundaries, and progress evidence in one structured block.

@@ -143,9 +143,9 @@ BACKENDS: dict[str, dict] = {
         # server (LiteLLM proxy, gateways, ...); ANTHROPIC_MODEL overrides the
         # default model. Mirrors the OPENAI_BASE_URL / OPENAI_MODEL pattern.
         "base_url": os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com"),
-        "default_model": os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6"),
+        "default_model": os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-6"),
         "env_key": "ANTHROPIC_API_KEY",
-        "pricing": {"input": 3.0, "output": 15.0},  # USD per 1M tokens
+        "pricing": {"input": 2.0, "output": 10.0},  # USD per 1M tokens
         "temperature": 0,
         "max_tokens": 16384,
         "vision": True,
@@ -238,9 +238,9 @@ BACKENDS: dict[str, dict] = {
         "max_tokens": 16384,
     },
     "bedrock": {
-        "default_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+        "default_model": "global.anthropic.claude-sonnet-5-6",
         "model_env_key": "GRAPHIFY_BEDROCK_MODEL",
-        "pricing": {"input": 3.0, "output": 15.0},  # USD per 1M tokens
+        "pricing": {"input": 2.0, "output": 10.0},  # USD per 1M tokens (Anthropic list price; Bedrock may differ)
         "temperature": 0,
         "max_tokens": 16384,
         "vision": True,
@@ -372,15 +372,34 @@ def _openai_max_tokens_kwarg(backend: str, max_tokens: int) -> dict[str, int]:
 # (issue #1191).
 _FIXED_TEMPERATURE_MODEL_MARKERS = ("o1", "o1-", "o3", "o3-", "o4", "o4-", "gpt-5")
 
+# Claude 4.7 and later reject an explicit temperature the same way.
+_FIXED_TEMPERATURE_CLAUDE_RE = re.compile(
+    r"claude-(?:opus-4-[78]|(?:opus|sonnet|haiku|fable|mythos)-[5-9])(?!\d)"
+)
+
+# Added to max_tokens for those Claude models on short text calls: their thinking
+# counts toward max_tokens, so a 200-token cap can end before any answer text.
+_CLAUDE_THINKING_HEADROOM = 8192
+
+
+def _text_call_max_tokens(max_tokens: int, model: str) -> int:
+    """Return `max_tokens` plus thinking headroom for Claude models that need it."""
+    if _FIXED_TEMPERATURE_CLAUDE_RE.search((model or "").lower()):
+        return max_tokens + _CLAUDE_THINKING_HEADROOM
+    return max_tokens
+
 
 def _model_requires_default_temperature(model: str) -> bool:
     """True if `model` is a reasoning model that rejects an explicit temperature.
 
     OpenAI's o-series (o1, o3, o4...) and gpt-5 family only accept the default
     temperature (1) and return HTTP 400 if any value — including 0 — is sent.
-    We must omit the parameter entirely for these (#1191).
+    We must omit the parameter entirely for these (#1191). Claude 4.7 and
+    later behave the same.
     """
     m = (model or "").lower()
+    if _FIXED_TEMPERATURE_CLAUDE_RE.search(m):
+        return True
     # Strip a leading "openai/" or provider prefix some gateways prepend.
     base = m.rsplit("/", 1)[-1]
     if base.startswith("gpt-5"):
@@ -400,7 +419,7 @@ def _resolve_temperature(default: float | None, model: str = "") -> float | None
            - a numeric value (e.g. "0", "0.2", "1") is used verbatim;
            - the literal "none"/"omit"/"default" (case-insensitive) means
              "omit the temperature parameter entirely" (-> None).
-      2. Otherwise, reasoning models (o1/o3/o4/gpt-5) get None — the parameter
+      2. Otherwise, reasoning models (o1/o3/o4/gpt-5, Claude 4.7+) get None — the parameter
          must be omitted or the API rejects the request.
       3. Otherwise, the backend config default (`default`, usually 0).
 
@@ -1954,7 +1973,7 @@ def _call_claude_cli(user_message: str, max_tokens: int = 8192, *, deep_mode: bo
     ]
     # claude-cli defaults to Opus, which is overkill for the structured-JSON
     # extraction graphify performs. GRAPHIFY_CLAUDE_CLI_MODEL=haiku (or
-    # sonnet, or a full model ID like claude-haiku-4-5-20251001) lets users
+    # sonnet, or a full model ID like claude-haiku-5-5) lets users
     # opt into a cheaper / faster model. Default behaviour unchanged when
     # the env var is unset.
     cli_model = os.environ.get("GRAPHIFY_CLAUDE_CLI_MODEL", "").strip()
@@ -3214,7 +3233,7 @@ def _call_llm(
         client = anthropic.Anthropic(api_key=key, base_url=cfg["base_url"], timeout=_resolve_api_timeout(), max_retries=_resolve_max_retries())
         resp = client.messages.create(
             model=mdl,
-            max_tokens=max_tokens,
+            max_tokens=_text_call_max_tokens(max_tokens, mdl),
             messages=[{"role": "user", "content": prompt}],
         )
         u = getattr(resp, "usage", None)
@@ -3294,7 +3313,7 @@ def _call_llm(
         resp = client.converse(
             modelId=mdl,
             messages=[{"role": "user", "content": [{"text": prompt}]}],
-            inferenceConfig=_bedrock_inference_config(max_tokens, mdl),
+            inferenceConfig=_bedrock_inference_config(_text_call_max_tokens(max_tokens, mdl), mdl),
         )
         bu = resp.get("usage") or {}
         if bu:

@@ -44,7 +44,7 @@ User rules that apply:
 - Jokes are researched real facts.
 - Standard mix (since 2026-11-18, measured on the reference channel's 30 latest Shorts): the narrator is clearly on top. Music bed **21 dB under the voice**, never ducked; SFX hits a median **12 dB under the voice**, loudest ~5 dB under (`mix.py` `BED_LU`, `sfx_level_lock`); master -14 LUFS. Voice unchanged. (Replaces the 2026-11-16 "bed 16 LU, SFX -6 dB" rule: SFX were nearly as loud as the voice.)
 - Final export 2K vertical: 1440x2560, `--scale 1.3333`.
-- Opus max verifies every check.
+- Opus max verifies every check: a fresh Agent with `model: "opus"`, `effort: "max"`.
 - Save after every step.
 - "Just do it" once the user picks a story: no further stops, and never ask for a voiceover (the default narrator does it).
 

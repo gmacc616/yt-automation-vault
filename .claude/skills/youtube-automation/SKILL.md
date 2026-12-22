@@ -12,8 +12,8 @@ tags:
   - automation
 department: marketing
 models:
-  - claude-3-opus
-  - claude-3-sonnet
+  - claude-opus-5-6
+  - claude-sonnet-5-6
   - gpt-4
 mcp:
   server: youtube-mcp
